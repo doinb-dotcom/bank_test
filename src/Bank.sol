@@ -26,7 +26,7 @@ contract Bank {
         admin = msg.sender;
     }
     
-    function deposit() public payable {
+    function deposit() public payable virtual {
         require(msg.value > 0, "Deposit amount must be greater than zero");
         
         balances[msg.sender] += msg.value;
@@ -35,7 +35,7 @@ contract Bank {
         _updateTopDepositors(msg.sender, balances[msg.sender]);
     }
     
-    function withdrawAll() public {
+    function withdrawAll() public virtual {
     require(msg.sender == admin, "Only admin can withdraw");
     uint256 contractBalance = address(this).balance;
     // 使用 call 代替 transfer，更安全
